@@ -35,6 +35,7 @@ Display / Outfit / JetBrains Mono, béžové pozadí, bez stínů, mobil pod 640
 1. **Obsah je jen od uživatele.** Nepřidávej vlastní analýzu, výhody/nevýhody,
    doporučení, otázky ani pole na odpovědi, pokud o ně výslovně neřekne.
    I když v projektu najdeš relevantní podklady, do taháku je sám nedávej.
+   Odkaz na podklad, který uživatel v taháku zmínil, za vlastní obsah nepočítej.
 2. **Text uživatele zachovej.** Jen mírně zkrať (vyhoď vatu a opakování),
    oprav překlepy, diakritiku, interpunkci a velká písmena u jmen
    (Reditas, SpringWalk, Evolio). Nepřeformulovávej smysl, nepřidávej fakta.
@@ -70,7 +71,36 @@ Display / Outfit / JetBrains Mono, béžové pozadí, bez stínů, mobil pod 640
 - Přidej novou kartu `.kpi` na konec Závěru (číslo = poslední + 1, nebo jak řekne uživatel).
 - Nadpis = krátká věta z textu uživatele, zbytek jde do nabídky.
 
+### Podklady na webu
+
+Platí jen v projektu, jehož CLAUDE.md určuje cíl na webu (stránku a tvar
+odkazu). Jinde tahák odkazuje jen na localhost a nic nenavrhuje.
+
+**Návrh (automaticky):** u nového taháku i u „přidej k N: …“ zkontroluj
+každé PDF, o kterém bod mluví: je jeho sekce v nasazené verzi cílové stránky?
+Jak to ověřit, říká CLAUDE.md projektu. Když sekce chybí, nic nezakládej,
+jen v odpovědi v chatu navrhni doplnění, jeden řádek na PDF, např.
+„PDF *X* není na webu, mám doplnit sekci `pdf-<slug>`?“. Odkaz na web
+u takového bodu zatím nedávej.
+
+**Provedení:** až když uživatel řekne „ano“ / „dej podklady na web“:
+
+1. Pro každé PDF, o kterém tahák mluví, najdi zdrojové HTML (z něj PDF
+   vyrobil `html-na-pdf`). Když chybí, napiš to a PDF přeskoč; HTML z PDF
+   zpětně neskládej.
+2. Zkontroluj osobní údaje podle pravidel projektu. Data ze spisů ani
+   klientů na web nejdou.
+3. Na cílové stránce založ nebo aktualizuj sekci `pdf-<slug>`: nadpis, HTML
+   verze PDF a pod ní PDF ke stažení. Obojí patří do téhož souboru, pokud
+   projekt povoluje jen jeden soubor. Existující sekci aktualizuj, druhou nezakládej.
+4. Do nabídky u bodu přidej odkaz na sekci (`Na webu: <adresa>#pdf-<slug>`),
+   ne přímo na PDF. Lokální `Podklad:` nech.
+5. Publikace jen na výslovný pokyn, cestou, kterou určuje projekt (typicky `na-web`).
+6. Dokud kotva není v nasazené verzi, odkaz vede na začátek stránky. Ověř,
+   že je sekce nasazená, jinak u odkazu napiš „čeká na publikaci“.
+
 ## Odpověď v chatu
 
 Krátce: co přibylo (vypiš vložené odrážky, ať je vidět úprava textu) a URL.
+Pod to návrhy podkladů na web, pokud nějaké jsou.
 Server už běží, stačí obnovit stránku.

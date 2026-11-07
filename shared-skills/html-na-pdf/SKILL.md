@@ -15,7 +15,7 @@ description: >
 
 # html-na-pdf — PDF z HTML stránky
 
-Jedno místo, kudy vzniká PDF z HTML. Volají ho i jiné skilly (`report-vykaz`).
+Jedno místo, kudy vzniká PDF z HTML. Volají ho i jiné skilly (`report-mesicni`).
 
 ## Postup
 

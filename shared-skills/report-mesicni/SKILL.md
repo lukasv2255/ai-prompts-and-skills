@@ -1,24 +1,25 @@
 ---
-name: report-vykaz
+name: report-mesicni
 description: >
   Postaví z pracovního výkazu (hodiny po blocích + poznámky) HTML přehled pro klienta:
   každý blok má koláčový graf „% hotovo“ a tři sekce Hotové / Zbývá / Budoucí projekty,
   drobné položky jdou do tabulky Ostatní. Výstup je HTML i PDF na 2 strany A4.
-  Druhý člen rodiny reportů, sdílí s `report-na-web` brand kity (`../report-na-web/brands/`).
+  Druhý člen rodiny reportů, sdílí s `report-html` brand kity (`../report-html/brands/`).
   Servíruje na localhostu.
 
   Použij kdykoliv uživatel říká:
   - "udělej z výkazu report / přehled pro klienta"
   - "výkaz po blocích s grafy"
   - "co je hotové, co zbývá, budoucí projekty — za měsíc"
-  - "/report-vykaz <zdroj> [--brand <slug>]"
+  - "udělej měsíční report / výkaz za <měsíc>"
+  - "/report-mesicni <zdroj> [--brand <slug>]"
 ---
 
-# report-vykaz — výkaz po blocích s grafy
+# report-mesicni — výkaz po blocích s grafy
 
 Rodina reportů:
-- `report-na-web` — referenční report s bočním panelem a sekcemi (rozbor, stav projektu).
-- `report-vykaz` — měsíční výkaz pro klienta: bloky práce, % hotovo, co zbývá, co z toho plyne.
+- `report-html` — referenční report s bočním panelem a sekcemi (rozbor, stav projektu).
+- `report-mesicni` — měsíční výkaz pro klienta: bloky práce, % hotovo, co zbývá, co z toho plyne.
 
 Cíl: klient na jedné stránce vidí, **za co platí, co už má hotové a co ho čeká**.
 Není to faktura ani deník úkonů.
@@ -64,15 +65,18 @@ Není to faktura ani deník úkonů.
 1. **Přečti zdroj** (výkaz, CSV, mail, poznámky) a rozděl práci do bloků podle hodin.
    Ke každému bloku si od uživatele vyžádej: procento, co zbývá, budoucí projekty.
    Ptej se najednou na všechny bloky, ne po jednom.
-2. **Zkopíruj `template.html`** do složky reportu jako `vykaz-<mesic>.html`
-   (měsíc česky bez diakritiky: `vykaz-zari.html`). Stejný název dostane i PDF.
-3. **Brand kit:** obsahem `../report-na-web/brands/<slug>.css` (bez `--brand` = `ai-brand.css`)
+2. **Zkopíruj `template.html`** do složky `docs/reporty/mesicni/vykaz-<mesic>/` v projektu
+   jako `vykaz-<mesic>.html` (měsíc česky bez diakritiky: `mesicni/vykaz-zari/vykaz-zari.html`).
+   Stejný název dostane i PDF; grafy, logo a `grafy.json` patří do téže složky. Do názvu složky
+   nepiš jméno adresáta ani datum vzniku. Když složka měsíce už existuje z jiného roku,
+   přidej rok (`vykaz-zari-2027`).
+3. **Brand kit:** obsahem `../report-html/brands/<slug>.css` (bez `--brand` = `ai-brand.css`)
    nahraď blok `/* BRAND:START */ … /* BRAND:END */`. Když projekt má vlastní
    `brand-kit/assets/*-logo-white.svg`, zkopíruj ho vedle reportu a vlož do `{{LOGO}}`
    jako `<img src="…" alt="…">`. Jinak `{{LOGO}}` smaž.
 4. **Grafy:** sepiš `grafy.json` (formát v hlavičce `grafy.py`) a spusť
    ```bash
-   python3 ~/ai-prompts-and-skills/shared-skills/report-vykaz/grafy.py <složka>/grafy.json --barva "<--primary značky>"
+   python3 ~/ai-prompts-and-skills/shared-skills/report-mesicni/grafy.py <složka>/grafy.json --barva "<--primary značky>"
    ```
    PNG vzniknou vedle JSONu. Zdrojové grafy jinde v projektu nepřepisuj.
 5. **Vyplň bloky** podle `<!-- BLOK -->` a `<!-- OSTATNÍ -->` v šabloně, `{{TITLE}}`,

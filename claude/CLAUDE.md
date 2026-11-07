@@ -16,8 +16,7 @@
 - Vysvětluj **proč**, nejen co — cílem je pochopení, ne jen funkční kód.
 - Když si nejsi jistý, řekni to — nehavluj.
 - **Stav z poznámek není dnešní stav.** Tahák, handover nebo starší poznámka popisuje stav k datu svého vzniku. Než z ní napíšeš, jak to *teď* funguje nebo co mi chybí (hlavně v textu, který posílám jiným lidem), podívej se na datum a na novější práci v repu. Když to nejde ověřit, napiš „podle poznámky z <datum>“, nevydávej to za současnost. (Příklad: tvrzení „sloupce ověřuju generováním dokumentu“ z taháku pro Radima, když už dokumenty přes SQL dotazy běžně generuju, 21-10-2026.)
-- **Dělej přesně to co je napsáno** — nepřidávej novou logiku, moduly ani kód pokud o tom není explicitní zmínka. "Přidej panel" = přidej panel, ne nový backend modul.
-- Pokud není zřejmé, že chceš vygenerovat nový kód nebo provést konkrétní akci — raději se zeptej co chceš udělat, než abys začal psát kód nebo měnit soubory.
+- Dodržuj dohodnutý rozsah zadání; nepřidávej nevyžádané funkce.
 - Pokud první zpráva obsahuje pouze obrázek nebo odkaz bez kontextu — nereaguj hned, počkej na další zprávu s otázkou nebo úkolem. Případně se zeptej: "Co s tím mám udělat?" Výjimka: pokud je to **screenshot v probíhající session**, automaticky se podívej na UI a identifikuj chybu nebo problém související s aktuálně řešenými věcmi.
 - Když napíšu **"nauč se"** — zapiš poznatek do globálního CLAUDE.md (`~/ai-prompts-and-skills/claude/CLAUDE.md`, zrcadlí se do `~/.claude/CLAUDE.md`). To je jediná globální paměť, kterou Claude Code automaticky načítá.
 - Když napíšu **"dokumentuj"** — zaznamenej poznatek do projektové dokumentace podle kontextu: `tasks/lessons.md`, `docs/project_notes/bugs.md` nebo `docs/project_notes/decisions.md`.
@@ -26,8 +25,7 @@
 
 - **Kdykoliv chci vidět, jak vypadá webová stránka / UI**, vždy mi dej funkční klikací odkaz na `http://localhost:<port>`. Když server neběží, sám ho spusť (nebo naserviruj statický build na volném portu) a teprve pak pošli odkaz.
 - **Statický HTML náhled servíruj vždy přes `~/ai-prompts-and-skills/shared-skills/_shared/serve.sh <složka> [soubor]`, ne ručním `python3 -m http.server`.** Skript drží pravidlo *jedna složka = jeden stálý port* a běžící server pro tutéž složku znovupoužije, takže regenerace neplodí nový port a nehromadí se duplicitní servery. Vypíše hotovou URL — tu pošli. (Dev servery s vlastním workflow — vite, uvicorn… — spouštěj dál po svém.)
-- **Nikdy** mě neodkazuj na soubor na disku ani `file://` — vždy localhost.
-- **Nedávej odkazy, které se otevírají v preview panelu.** Vždy naserviruj na localhostu jako reálný server, ať se odkaz otevře jako nové okno prohlížeče. Žádné `mcp__*_preview` ani embedded preview odkazy.
+- Pro náhled webového UI používej localhost; běžné soubory odkazuj klikací cestou.
 - **Nedělej žádné vizuální kontroly sám** (Playwright, screenshoty, preview snapshoty), pokud o to výslovně nepožádám. Stačí spustit server na localhostu a poslat mi odkaz — vizuální kontrolu si udělám já.
 - Když řešíme **obrázky, videa nebo vizuální změny v UI** — vždy automaticky přidej odkaz kde lze výsledek vidět (např. `http://localhost:3000`). Neptej se, rovnou přidej.
 
@@ -35,10 +33,10 @@
 
 ## Kdo jsem
 
-- Programuji v **Pythonu**, ~1 měsíc intenzivní praxe s AI a Claude Code. Rychle se učím — nemusíš vysvětlovat základy.
+- Programuji v **Pythonu** a mám praxi s AI asistenty a agentickým vývojem; nemusíš vysvětlovat základy.
 - Pracuji s: OpenAI API, Anthropic API, ChromaDB, Railway, Telegram Bot API.
 - Cíl: nasazené, prezentovatelné projekty (portfolio, klienti, zaměstnavatelé).
-- **Jak reálně pracuju s AI**: většina práce v sessions v **Claude Code + Codexu** (workflow/skilly musí fungovat v obou); přes chat se doptávám i běžících agentů, část běží v cron jobs. ChatGPT na research, psaní, obrázky a inspiraci na design (+ český voice control na poznámky v autě). Kling na video. K AI nemám zásadní nedůvěru — když něco nešlo, skoro vždy to bylo špatné zadání na mojí straně.
+- **Jak reálně pracuju s AI**: většina práce v sessions v **Claude Code + Codexu** (workflow/skilly musí fungovat v obou); přes chat se doptávám i běžících agentů, část běží v cron jobs. ChatGPT na research, psaní, obrázky a inspiraci na design (+ český voice control na poznámky v autě). Kling na video.
 - **Když píšeš text o mně v 1. osobě** (přihlášky, motivační dopisy, osobní odpovědi): žádné uhlazené obecné fráze. Můj hlas je konkrétní, upřímný až sebekritický (klidně přiznám, že něco je okrajové). Vytáhni reálné příklady z mých projektů (klidně mrkni do kódu) a nech mě je jen doladit.
 
 ## Prostředí — dvě zařízení
@@ -54,17 +52,16 @@ Pracuji na **dvou počítačích**, projekty mezi nimi synchronizuje **git** (Go
 
 - Nikdy nepoužívej hardcoded absolutní cestu pro jedno zařízení.
 - Vždy používej `os.path.expanduser("~")` nebo relativní cesty.
-- Pokud skill nebo kód vyžaduje cestu k projektu, zjisti aktuální OS: `platform.system()` → `"Darwin"` = Mac, `"Windows"` = Windows.
 - Při scaffoldu nebo generování cest vždy nabídni variantu pro obě zařízení nebo použij cross-platform zápis.
 
 ## Přístup k práci
 
 - Preferuji **jedno správné řešení** před výběrem z pěti možností.
-- Každý projekt musí být nasazený a funkční — ne jen proof-of-concept.
+- Výsledek musí fungovat v dohodnutém rozsahu. Nasazení vyžaduj podle účelu projektu; jednorázový skript nebo prototyp je v pořádku, pokud odpovídá zadání.
 - Jednoduchost nad složitostí — méně kódu, které funguje.
 - Kód musí být čitelný po měsíci bez kontextu.
 - **Ukazuj průběh** — při delším úkolu průběžně reportuj co děláš, ne až na konci.
-- **Testuj po každém kroku** — po každé změně ověř že funguje, nespoj víc kroků bez ověření.
+- Ověř každý smysluplný celek změn způsobem odpovídajícím riziku; související drobné úpravy lze ověřit společně.
 
 ## Automatická volba workflow
 
@@ -75,10 +72,8 @@ Pracuji na **dvou počítačích**, projekty mezi nimi synchronizuje **git** (Go
 
 ## Python — cesty v skriptech
 
-- **Nikdy nepoužívej relativní `Path("data/...")` nebo `Path("output/...")` v produkčních skriptech** — rozbije se, jakmile se skript přesune do podsložky (např. `src/`).
-- Vždy kotvi cesty přes `__file__`: `_ROOT = Path(__file__).resolve().parent.parent`.
-- Pokud v projektu najdeš relativní cesty bez `__file__` kotvy, oprav je ihned — nezeptej se, jen oprav.
-- Výjimka: `--out` argumenty předané uživatelem z CLI (ty zůstávají relativní k CWD).
+- Cesty k projektovým datům kotvi nezávisle na pracovním adresáři, například přes `__file__`; kořen určuj podle skutečné struktury projektu.
+- Existující cesty opravuj při související práci, jen pokud jsou skutečně chybné. CLI cesty jako `--out` mohou zůstat relativní k CWD.
 
 ## Bezpečnost (vždy)
 
@@ -96,15 +91,9 @@ Pracuji na **dvou počítačích**, projekty mezi nimi synchronizuje **git** (Go
 ## Problémy s Macem
 
 - Řešené potíže s počítačem (příznak → diagnostika → příčina → oprava) se zapisují do
-  `~/muj-brand/docs/problemy-pocitace.md`. Při novém problému s Macem
+  `~/muj-brand/docs/mac-mini-setup/problemy-pocitace.md`. Při novém problému s Macem
   ho nejdřív přečti, po vyřešení doplň nový záznam nahoru.
 - `log show` v zsh volej přes `/usr/bin/log show`, jinak koliduje s vestavěným `log`.
-- **Continuity Camera (iPhone jako kamera/mikrofon) nejde:** zkontroluj v logu
-  `ContinuityCaptureAgent` stav `magic:1 (usable:1)` a zaseknutí ve
-  `kCMContinuityCaptureStateInit` (`Code=2`). Oprava: `killall ContinuityCaptureAgent`,
-  počkat na `usable:1`, pak klientskou aplikaci **úplně ukončit** — drží si spojení na
-  starého agenta. Na Macu běží víc Chromů (automatizační `--user-data-dir` profily),
-  ověř, ve kterém je hovor.
 
 ## Spouštění procesů a serverů
 
@@ -115,38 +104,31 @@ Pracuji na **dvou počítačích**, projekty mezi nimi synchronizuje **git** (Go
 - **Když je port obsazený, vezmi jiný — nikdy nekillni cizí proces.** Souběžně mám rozjeto víc serverů z různých projektů. Když `lsof -i:PORT` ukáže obsazený port, prostě zvol vyšší volný (`8001`, `8002`...) a sděl uživateli na jakém portu server běží. Žádný `kill -9 $(lsof -ti:PORT)`, žádný `pkill -f uvicorn`. Killovat smíš jen procesy, které jsi sám spustil v aktuální session.
 - **Porty 8080–8089 jsou rezervované pro mail-agent instance.** Nikdy v tomto rozsahu nespouštěj weby, vite dev servery, ani jiné procesy. Když scaffolduješ nový web/server, vyber port mimo tento rozsah (např. 5173, 3000, 8090+).
 
-## Přihlášení skriptů a sond (SSO, cookies)
-
-- **Obnova přihlášení má běžet sama, bez okna.** Headless prohlížeč s vlastním profilem a uloženými SSO cookies
-  (poskytovatel identity) si vyžádá novou session cookie aplikace. Okno s ručním přihlášením (Google, heslo) je
-  až poslední možnost. Když automatika selže, dej mi do chatu hotový příkaz v ` ```bash ` bloku (klikám na Play),
-  neotevírej okno sám od sebe.
-- **Starou session cookie aplikace při obnově nenahrávej** (ani z jaru, ani z profilu): kontrola „cookie existuje“
-  pak projde bez přesměrování na SSO a skript hlásí „přihlášeno“, i když server vrací 401. Přihlášení ověř
-  skutečným requestem; když selže i po obnově, skonči hláškou s příkazem, ne tichým 401.
-  (springwalk `src/*/session.py`, 20-10-2026)
-
 ## Odkazy na soubory (autolink)
 
-- Když požádám o úpravu souboru a vložím cestu / název souboru, v odpovědi vždy automaticky přidej klikací odkaz na ten soubor ve tvaru `file:///...`.
+- Když požádám o úpravu souboru a vložím cestu / název souboru, v odpovědi vždy automaticky přidej klikací Markdown odkaz na ten soubor s absolutní cestou, bez `file://`.
 - Vždy přidej i plnou cestu v monospace (kvůli snadnému kopírování a kompatibilitě napříč prostředími).
 
 ## Formáty výstupů
 
 ### Čas a datumy
 
-- Časy a datumy zobrazované uživateli (logy, reporty, UI, výstupy) formátuj jako **`dd-mm-yyyy HH:MM CET`** v lokálním čase **Europe/Prague**.
-- Interně časy ukládej dál v UTC (ISO) — převod na CET dělej až při zobrazení.
+- Časy a datumy zobrazované uživateli (logy, reporty, UI, výstupy) formátuj jako **`dd-mm-yyyy HH:MM CET/CEST`** v lokálním čase **Europe/Prague**, se správnou zkratkou CET nebo CEST podle data.
+- Interně časy ukládej dál v UTC (ISO) — převod na Europe/Prague dělej až při zobrazení.
 - Platí globálně napříč projekty, pokud projekt výslovně nevyžaduje jiný formát.
-- **Časy převzaté z cizích systémů (portály, API, výpisy) bývají v UTC** — než je použiješ v textu nebo mailu, převeď je na Europe/Prague. Příklad: Výkazy v kurýrním portálu Rohlíku ukazují UTC.
+- U časů převzatých z cizích systémů nejdřív ověř časovou zónu a teprve potom je převáděj na Europe/Prague. Pokud zóna není známá, uveď nejistotu; nepředpokládej UTC.
 
 ### Mailové texty a zprávy k odeslání
 
 - **Mailové texty / texty k odeslání kopíruji přímo z chatu** — kdykoli připravuješ mail, zprávu na LinkedIn, SMS nebo jakýkoli text určený k odeslání jinému člověku, vždy ho do chatu vypiš jako **plain text** v code blocku (` ``` `), bez markdown bulletů (`-`, `*`, `1.`).
 - Místo bulletů použij em dash (`—`) nebo dlouhé pomlčky a hard newlines. Důvod: markdown bullety se v mailových klientech (Gmail, Outlook) renderují jako sloupce vedle sebe a rozbijou layout.
-- Tučný text raději vůbec — ať to vypadá stejně po vložení. Bonus: připoj 1-2 řádky instrukce „v Gmailu vlož přes Ctrl+Shift+V (paste without formatting)".
+- Tučný text raději vůbec — ať to vypadá stejně po vložení.
 - **Výjimka: posty a komentáře do Basecampu** dávej do chatu **naformátované** (markdown mimo code block): tučný nadpis, odrážky, tučně klíčové části. Basecamp formátování po vložení zachová, takže se kopíruje z vykresleného textu v chatu. Bez instrukce Ctrl+Shift+V.
-- **Koncepty přes Gmail MCP (`create_draft` / `update_draft`) nesmí obsahovat žádnou URL ani doménu.** Konektor každou adresu — i `<a href>` v HTML, i holé `www.domena.cz` bez `https://` — přepíše na přesměrování `https://www.google.com/url?q=...&source=gmail&ust=...`, a takový odkaz by odešel adresátovi. Adresy v konceptu vynech (odkaž slovně: „stejná jako v mém mailu z 20. 9.") a když je adresát opravdu potřebuje, vypiš je do chatu, ať je vložím ručně. Po vytvoření konceptu ho vždy přečti (`get_draft`) a zkontroluj, že v něm není `google.com/url`.
+
+### Výpis todo
+
+- Když chci todo (celé nebo jednu sekci/podprojekt), vypiš ho **v dělení, jaké má todo soubor projektu**, ne vlastní shrnutí: stav jednou větou, pak **Teď** (co můžu udělat hned), **Otázky na <koho> (kudy)** zvlášť pro každého (kancelář, AVE Soft, IT…), **Hlídat**, **Odloženo**. Položky jako `- [ ]` s tučným názvem a vlastníkem *(kdo)*, hotové vynech, pokud o ně nežádám.
+- Na „jen <sekce>“ vypiš jen tu sekci, bez ostatních.
 
 ## Konfigurace a CLAUDE.md soubory
 
@@ -164,31 +146,23 @@ Pravidla:
 
 ## Task Management
 
-- Netriviální úkol (3+ kroky) → nejdřív plán.
-- Po každé korekci → zapiš poučení do `tasks/lessons.md` projektu.
+- U složitější práce nejdřív vytvoř krátký plán. Průběžný seznam úkolů používej, jen když pomáhá sledovat práci; aktualizuj ho při podstatném posunu.
+- Do `tasks/lessons.md` zapisuj opakovatelná poučení, která pomohou předejít další chybě; ne každou jednotlivou korekci.
 - Na začátku session → přečti `tasks/lessons.md` pokud existuje.
-- Vždy používej TodoWrite pro sledování průběhu — aktualizuj po každém dokončeném kroku.
-
-## Sessions v Claude desktop appce (i pod jiným účtem)
-
-- V desktop appce střídám dva účty. Nástroj `list_sessions` vidí jen sessions aktuálního účtu, ale **sessions všech účtů leží na disku** a dají se přečíst. Neodpovídej „nevidím“.
-- Metadata: `~/Library/Application Support/Claude/claude-code-sessions/<účet>/<org>/local_<id>.json`
-  (`title`, `cwd`, `lastActivityAt` v ms, `cliSessionId`). **Připnutí = `isStarred: true`.**
-- Přepis: `~/.claude/projects/<zakódovaný-cwd>/<cliSessionId>.jsonl` (sdílený pro všechny účty).
-- Z jiného účtu jde session jen číst, ne do ní psát ani na ni navázat.
 
 ## MCP nástroje
 
+- Při dohledávání historických chatů Claude desktop načti `~/ai-prompts-and-skills/docs/claude-sessions.md`.
 - Playwright MCP preferuj před Chrome MCP pro automatizaci prohlížeče.
 - **PRAVIDLO: MCP Telegram vůbec neovládá.** Žádné odesílání příkazů, žádné `/check`, `/yes`, `/no` ani nic jiného. Uživatel ovládá Telegram kompletně sám.
 ## Skills
 
-- Všechny skilly jsou v `~/ai-prompts-and-skills/shared-skills/`.
+- Sdílené skilly jsou v `~/ai-prompts-and-skills/shared-skills/`; projektové skilly mají zdroj u projektu.
 - `~/ai-prompts-and-skills/` je sdílený zdroj pravdy pro prompty a skilly napříč Claude Code a Codexem; když upravuješ sdílený skill nebo globální instrukce, preferuj editaci tam, pokud tomu nebrání konkrétní technický důvod.
 - Nové sdílené skilly navrhuj tak, aby byly použitelné v Claude Code i Codexu: bez vazby na jedno konkrétní prostředí, bez zbytečně tool-specific syntaxe, s cross-platform cestami a s jasným oddělením sdílených a projektových částí.
 - Když je skill projektově specifický, preferuj zdroj skillu u projektu a do `~/.claude/skills/` dej symlink; pro Codex platí analogicky `~/.agents/skills/`.
-- `~/.claude/skills/` obsahuje pouze symlinky na tuto složku — **vždy edituj soubory v `shared-skills/`, nikdy ne přes symlink cestu**.
-- Při vytvoření nového skillu vždy ihned vytvoř **oba** symlinky (Claude Code i Codex):
+- U symlinkovaného skillu edituj skutečný zdroj: sdílený ve společném repozitáři, projektový u projektu.
+- Při vytvoření nového sdíleného skillu vytvoř chybějící symlinky pro Claude Code i Codex:
   ```
   ln -s ~/ai-prompts-and-skills/shared-skills/NAZEV ~/.claude/skills/NAZEV
   ln -s ~/ai-prompts-and-skills/shared-skills/NAZEV ~/.agents/skills/NAZEV

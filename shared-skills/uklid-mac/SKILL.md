@@ -54,6 +54,11 @@ Sken proto vždy měří obojí a odděluje to v reportu. Typické skutečné p�
 - **Volné místo pod ~10 %** — APFS nemá kam zapisovat, swap se nemá kam odkládat.
 - **Dlouhý uptime** — swap se nevyčistí sám; po týdnech je restart legitimní řešení.
 
+## Dříve vyřešené problémy
+
+Při souvisejících potížích načti `~/muj-brand/docs/mac-mini-setup/problemy-pocitace.md`.
+Obsahuje i diagnostiku Continuity Camera; opravy procesů prováděj jen v rozsahu zadání.
+
 ## Postup
 
 ### 1. Sken

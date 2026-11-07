@@ -26,6 +26,7 @@ splnilo účel a leží tam navždy.
 | `/private/var/db/diagnostics` nad ~1 GB | Systémové diagnostické logy. Rotují se samy, ale pomalu. Systém si je nevyžádá zpět. |
 | `~/Library/Developer/Xcode/iOS DeviceSupport/<stará verze>` | Symboly pro verze iOS, které už na žádném tvém zařízení neběží. |
 | Osamocené `.crash` / `.diag` reporty starší než rok | Nikdo je nikdy neotevře. |
+| `$(getconf DARWIN_USER_TEMP_DIR)/../X/*.code_sign_clone/code_sign_clone.*`, které nedrží žádný proces (`lsof`) | APFS klon aplikace, který si Chrome (a jeho kopie) vytvoří při každém startu. Při násilném ukončení (scraper, SIGKILL) zůstane ležet. Po updatu Chrome drží klony staré verze reálné místo. `du` velikost přehání (sdílené bloky) — skutečnou úsporu ukáže až `df`. Klony otevřené běžícím procesem nemazat. |
 
 ---
 

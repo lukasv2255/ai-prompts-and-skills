@@ -6,7 +6,7 @@ Použití:
 grafy.json je seznam bloků:
     [{"soubor": "blok-1.png", "nadpis": "Název bloku", "hotovo": 80}]
 Graf je bez legendy a všechny mají stejnou velikost plátna. --barva je primární barva
-značky (--primary z ../report-na-web/brands/<slug>.css). --out default = složka JSONu.
+značky (--primary z ../report-html/brands/<slug>.css). --out default = složka JSONu.
 """
 import argparse
 import json

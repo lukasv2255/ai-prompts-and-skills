@@ -17,43 +17,40 @@ Tyto instrukce plati pro vsechny projekty. Projektove instrukce maji byt v `AGEN
 - Kdyz si nejsi jisty, rekni to. Nehadat a nevymyslet fakta.
 - Pokud prvni zprava obsahuje pouze obrazek nebo odkaz bez kontextu, pockej na dalsi zpravu s otazkou nebo ukolem, pripadne se zeptej: "Co s tim mam udelat?"
 - Pokud uzivatel posle screenshot bez textu, vzdy se podivej na UI na obrazku a identifikuj chybu nebo problem, ktery se tyka veci aktualne resenych v session. Neckej na otazku.
-- Pokud neni zrejme, ze uzivatel chce vygenerovat novy kod nebo provest konkretni akci, radsi se zeptej, nez zacnes menit soubory.
-- Delej presne to co je napsano — nepridavej novou logiku, moduly ani kod pokud o tom neni explicitni zminka. "Pridej panel" = pridej panel, ne novy backend modul.
+- Dodržuj dohodnutý rozsah zadání; nepřidávej nevyžádané funkce.
 - Kdyz uzivatel napise "nauc se", zapis poznatek do globalnich Codex instrukci (`~/.codex/AGENTS.md`, zdroj `codex/AGENTS.md`). To je globalni pamet, kterou Codex nacita.
 - Kdyz uzivatel napise "dokumentuj", zaznamenej poznatek do projektove dokumentace podle kontextu: `tasks/lessons.md`, `docs/project_notes/bugs.md` nebo `decisions.md`.
 
 ## Vizualni kontroly a UI
 
 - Kdyz resime obrazky, videa nebo vizualni zmeny v UI, vzdy automaticky pridej odkaz kde lze vysledek videt (napr. http://localhost:3000). Neptej se, rovnou pridej.
-- Kdykoli chce uzivatel videt, jak vypada nejaka webova stranka / UI, vzdy dej funkcni klikaci odkaz na `http://localhost:<port>`. Kdyz server nebezi, sam ho spust (nebo naserviruj staticky build na volnem portu) a teprve pak posli odkaz. Nikdy neodkazuj na soubor na disku ani `file://` — vzdy localhost.
-- Nedavej odkazy, ktere se otevirajou v preview panelu. Vzdy naserviruj na localhostu jako realny server, at se odkaz otevre jako nove okno prohlizece. Zadne embedded preview odkazy.
+- Kdykoli chce uzivatel videt, jak vypada nejaka webova stranka / UI, vzdy dej funkcni klikaci odkaz na `http://localhost:<port>`. Kdyz server nebezi, sam ho spust (nebo naserviruj staticky build na volnem portu) a teprve pak posli odkaz. Pro náhled webového UI používej localhost; běžné soubory odkazuj klikací cestou.
 - Nedelej zadne vizualni kontroly sam (Playwright, screenshoty, preview snapshoty), pokud o to uzivatel vyslovne nepozada. Staci spustit server na localhostu a poslat mu odkaz — vizualni kontrolu si udela sam.
 
 ## Odkazy na soubory a URL (autolink)
 
-- Kdyz uzivatel pozada o upravu souboru a vlozi cestu nebo nazev, v odpovedi pridej i plnou cestu v monospace (kvuli snadnemu kopirovani napric prostredimi).
+- Když uživatel požádá o úpravu souboru a vloží cestu nebo název, přidej klikací Markdown odkaz s absolutní cestou a plnou cestu v monospace pro kopírování.
 - Kdyz v odpovedi uvadis URL (http/https), vzdy ji uved klikatelne (idealne jako markdown odkaz) a zaroven ji uved i jako ciste URL v monospace pro snadne kopirovani.
 
 ## Formaty vystupu
 
 ### Cas a datumy
 
-- Casy a datumy zobrazovane uzivateli (logy, reporty, UI, vystupy) formatuj jako `dd-mm-yyyy HH:MM CET` v lokalnim case Europe/Prague.
-- Interne casy ukladej dal v UTC (ISO) — prevod na CET delej az pri zobrazeni.
+- Casy a datumy zobrazovane uzivateli (logy, reporty, UI, vystupy) formatuj jako `dd-mm-yyyy HH:MM CET/CEST` v lokalnim case Europe/Prague, se správnou zkratkou CET nebo CEST podle data.
+- Interne casy ukladej dal v UTC (ISO) — prevod na Europe/Prague delej az pri zobrazeni.
+- U časů převzatých z cizích systémů nejdřív ověř časovou zónu a teprve potom je převáděj na Europe/Prague. Pokud zóna není známá, uveď nejistotu; nepředpokládej UTC.
 - Plati globalne napric projekty, pokud projekt vyslovne nevyzaduje jiny format.
 
 ### Mailove texty a zpravy k odeslani
 
 - Mailove texty / texty k odeslani uzivatel kopiruje primo z chatu. Kdykoli pripravujes mail, zpravu na LinkedIn, SMS nebo jakykoli text urceny k odeslani jinemu cloveku, vzdy ho do chatu vypis jako plain text v code blocku (triple backtick), bez markdown bulletu (`-`, `*`, `1.`).
 - Misto bulletu pouzij em dash (`—`) nebo dlouhe pomlcky a hard newlines. Duvod: markdown bullety se v mailovych klientech (Gmail, Outlook) renderuji jako sloupce vedle sebe a rozbiji layout.
-- Tucny text radeji vubec — at to vypada stejne po vlozeni. Bonus: pripoj 1-2 radky instrukce „v Gmailu vloz pres Ctrl+Shift+V (paste without formatting)".
+- Tucny text radeji vubec — at to vypada stejne po vlozeni.
 
 ## Python - cesty ve skriptech
 
-- Nepouzivej relativni `Path("data/...")` nebo `Path("output/...")` v produkcnich skriptech - rozbije se, jakmile se skript presune do podslozky (napr. `src/`).
-- Vzdy kotvi cesty pres `__file__`: `_ROOT = Path(__file__).resolve().parent.parent`.
-- Pokud v projektu najdes relativni cesty bez `__file__` kotvy, oprav je ihned — nezeptej se, jen oprav.
-- Vyjimka: `--out` argumenty z CLI zustavaji relativni k CWD.
+- Cesty k projektovým datům kotvi nezávisle na pracovním adresáři, například přes `__file__`; kořen určuj podle skutečné struktury projektu.
+- Existující cesty opravuj při související práci, jen pokud jsou skutečně chybné. CLI cesty jako `--out` mohou zůstat relativní k CWD.
 
 ## Kdo je uzivatel
 
@@ -78,18 +75,16 @@ Pravidla pro cesty:
 
 - Nepouzivej hardcoded absolutni cestu navazanou na jedno zarizeni, pokud to neni vylozene nutne.
 - Preferuj relativni cesty, `Path.home()`, `os.path.expanduser("~")`, pripadne konfiguraci pres env promenne.
-- Pokud kod nebo skill potrebuje rozlisit OS, pouzij `platform.system()`: `Darwin` pro Mac, `Windows` pro Windows.
 - Pri scaffoldu nebo generovani cest pouzij cross-platform zapis nebo jasne oddel variantu pro Mac a Windows.
 
 ## Pristup k praci
 
 - Preferuj jedno konzervativni, spravne reseni pred seznamem mnoha moznosti.
-- Kazdy projekt ma byt funkcni a nasaditelny, ne jen proof-of-concept.
+- Výsledek musí fungovat v dohodnutém rozsahu. Nasazení vyžaduj podle účelu projektu; jednorázový skript nebo prototyp je v pořádku, pokud odpovídá zadání.
 - Jednoduchost ma prednost pred slozitosti. Mene kodu, ktery funguje, je lepsi.
 - Kod ma byt citelny i po mesici bez kontextu.
 - U delsi prace prubezne hlas, co delas a co ses dozvedel.
-- Po kazde smysluplne zmene over, ze vec porad funguje.
-- U netrivialnich ukolu se 3+ kroky nejdrive udelej kratky plan a prubezne ho aktualizuj.
+- Ověř každý smysluplný celek změn způsobem odpovídajícím riziku; související drobné úpravy lze ověřit společně.
 
 ## Automatická volba workflow
 
@@ -121,8 +116,7 @@ Pravidla pro cesty:
 - `launchd` pouzivej jen pro hlavni dlouhodobe bezici funkci projektu/aplikace. Testy, testovaci runnery a jednorazove validace pres `launchd` nespoustej; pouzij terminal/background proces ve workspace a jasne logy.
 - U dlouho bezicich/background procesu (`nohup`, `launchctl`, job queue, collector, runner) nespolehej na aktualni working directory. Pouzij absolutni cestu ke skriptu i logum, nebo v Python skriptu nastav `PROJECT_ROOT = Path(__file__).resolve().parents[...]` a `os.chdir(PROJECT_ROOT)`.
 - Po spusteni background procesu vzdy over realitu, ne jen exit code: PID (`ps`/`pgrep`), skutecne `cwd` procesu (`lsof -p <pid>` na macOS), a aktualizaci spravneho logu. Kdyz `cwd` nebo log ukazuje na stary projekt, proces hned zastav a spust spravne.
-- Kdyz v projektu restartujes lokalni dashboard nebo podobny dlouho bezici lokalni server s perzistentni cache, udelej restart vzdy s vycistenou relevantni cache, aby se po zmene kodu nebo filtru nenaserviroval stary stav.
-- Po kazde nove implementaci v projektu, ktery pouziva cache, pred finalnim overenim vycisti vsechnu relevantni cache. Pokud prvni render cache znovu vytvari, neoveruj smazani render endpointem; over pouze neexistenci cache a prvni render nech az na nasledne funkcni overeni.
+- Cache invaliduj nebo vyčisti jen tehdy, když změna může zneplatnit uložená data, a pouze v dotčeném rozsahu. Při ověření zkontroluj, že se používají aktuální data.
 - Kdyz je port obsazeny, vezmi jiny - nikdy nekilluj cizi proces. Soubezne bezi vic serveru z ruznych projektu. Killovat smis jen procesy, ktere jsi sam spustil v aktualni session (zadny `pkill -f uvicorn`, zadny `kill -9 $(lsof -ti:PORT)`).
 - Porty 8080-8089 jsou rezervovane pro mail-agent instance. Nikdy v tomto rozsahu nespoustej weby, vite dev servery, ani jine procesy. Kdyz scaffoldujes novy web/server, vyber port mimo tento rozsah (napr. 5173, 3000, 8090+).
 
@@ -140,18 +134,18 @@ Pravidla pro cesty:
 - `~/ai-prompts-and-skills/` je sdileny zdroj pravdy pro prompty a skilly napric Codexem a Claude Code; kdyz upravujes sdileny skill nebo globalni instrukce, preferuj editaci tam, pokud tomu nebrani konkretni technicky duvod.
 - Nove sdilene skilly navrhuj tak, aby byly pouzitelne v Codexu i Claude Code: bez zavislosti na jednom konkretnim agentovi, bez zbytecne tool-specific syntaxe, s cross-platform cestami a s jasnym oddelenim sdilenych a projektovych casti.
 - Kdyz je skill projektove specificky, preferuj zdroj skillu u projektu a do `~/.agents/skills/` dej symlink; to same plati analogicky pro Claude Code.
-- Pokud je skill jen symlink, edituj zdrojovy soubor ve `shared-skills/`, ne pres symlink.
+- U symlinkovaného skillu edituj skutečný zdroj: sdílený ve společném repozitáři, projektový u projektu.
 - Pri vytvoreni noveho sdileneho skillu pridej odpovidajici symlink do `~/.agents/skills/`, pokud tam jeste neni.
 
 ## MCP a externi nastroje
 
+- Při dohledávání historických chatů Claude desktop načti `~/ai-prompts-and-skills/docs/claude-sessions.md`.
 - Playwright MCP preferuj pred Chrome MCP pro automatizaci prohlizece.
 - Telegram MCP neovladej za uzivatele. Neposilej prikazy jako `/check`, `/yes`, `/no`; Telegram ovlada uzivatel sam.
 
 ## Task management
 
-- Netrivialni ukol (3+ kroky) → nejdriv kratky plan.
-- Po kazde korekci → zapis pouceni do `tasks/lessons.md` projektu.
+- U složitější práce nejdřív vytvoř krátký plán. Průběžný seznam úkolů používej, jen když pomáhá sledovat práci; aktualizuj ho při podstatném posunu.
+- Do `tasks/lessons.md` zapisuj opakovatelná poučení, která pomohou předejít další chybě; ne každou jednotlivou korekci.
 - Na zacatku session → precti `tasks/lessons.md` pokud existuje.
-- Pri zapisu novych polozek do `tasks/todo.md` vzdy uved datum i cas ve formatu `dd-mm-yyyy HH:MM CET`, aby byl presny chronologicky prehled.
-- Prubezne aktualizuj plan/todo po kazdem dokoncenem kroku.
+- Pri zapisu novych polozek do `tasks/todo.md` vzdy uved datum i cas ve formatu `dd-mm-yyyy HH:MM CET/CEST`, aby byl presny chronologicky prehled.

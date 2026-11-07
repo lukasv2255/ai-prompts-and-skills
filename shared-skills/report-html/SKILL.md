@@ -1,5 +1,5 @@
 ---
-name: report-na-web
+name: report-html
 description: >
   Postaví z podkladového (raw) dokumentu čitelný HTML report s pevným bočním panelem
   vlevo a sekcemi vpravo. Strohá referenční verze, ne dlouhý souvislý text. Technické
@@ -10,10 +10,10 @@ description: >
   - "udělej z toho report / HTML report"
   - "přepiš ten dokument do reportu"
   - "report pro <někoho> ze <souboru>"
-  - "/report-na-web <zdroj> [--brand <slug>]"
+  - "/report-html <zdroj> [--brand <slug>]"
 ---
 
-# report-na-web — HTML report s bočním panelem
+# report-html — HTML report s bočním panelem
 
 Cíl: z raw dokumentu (markdown, poznámky, existující report) udělat **referenční
 stránku**, kde příjemce skočí na sekci, přečte jednořádkový závěr a případně rozklikne
