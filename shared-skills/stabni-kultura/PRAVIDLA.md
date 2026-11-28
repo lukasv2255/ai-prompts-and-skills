@@ -14,9 +14,12 @@ kostra D8 platí jen pro agendy.
 | D5 | `docs/` je členěné do podadresářů (klidně s jedním souborem); v kořeni `docs/` jsou jen tři soubory z D2 | script |
 | D6 | Kód (`.py`, `.sh`) je jen v `src/` jednotky — žádné `tools/` ani `scripts/`; vyřazené skripty v `src/archiv/<téma>/`. `src/` je povinné jen tam, kde je kód | script |
 | D7 | `<agenda>/sablony-evolio/` (vzory do Evolia pro jednu agendu) má pevnou strukturu: v kořeni jen `workflow.md` a `pravidla-agendy.md`, pak složka `NN-nazev/` pro každý vzor. Ve vzoru `zdroj.md` a `mapovani-parametru.md` (povinné), další `.md` a `.docx` (`zaklad.docx`, `<vzor>.docx`, pracovní poznámky) a jen podsložky `predloha/`, `hotove/`, `hotove-stare/`, `revize/` | script |
-| D8 | **Kostra právní agendy** (`agendy` v `projekty.json`): `backup/`, `docs/`, `automatizace/`, `sablony-evolio/`, `prompty/` — v `prompty/` jen podadresáře pojmenované podle promptu. Nic jiného v kořeni agendy (volitelně `src/` kvůli D6, `README.md`/`CLAUDE.md`) | script |
+| D8 | **Kostra právní agendy** (`agendy` v `projekty.json`): `backup/`, `docs/`, `automatizace/`, `sablony-evolio/`, `prompty/`, `podklady/` (D11), `filtry/` (D13) — v `prompty/` jen podadresáře pojmenované podle promptu. Nic jiného v kořeni agendy (volitelně `src/` kvůli D6, `README.md`/`CLAUDE.md`) | script |
 | D9 | **Každá automatizace** (podsložka `automatizace/`, v agendě i v `evolio/emachine/automatizace/`) má v kořeni `README.md` (podrobnosti, měření, testy), `roadmap.md` (verze a další kroky), `todo.md` a `workflow.md` (cílový postup) | script |
 | D10 | **Repo s nesouvisejícími projekty** (`kod` / `staticke` v `projekty.json`): mimo podprojekty jsou jen jejich nadřazené složky, meta soubory repa (`README.md`, `CLAUDE.md`, `Dockerfile`…) a výjimky z `vyjimky_koren` | script |
+| D11 | **`<agenda>/podklady/`** = všechny dokumenty k agendě od klienta a kanceláře: Wordy, tabulky, PDF, přílohy mailů a Basecampu. Jen dokumenty, žádný kód; složka je v `.gitignore` (data klienta, NDA). Podsložky volně podle zdroje nebo tématu | script |
+| D12 | **`<agenda>/docs/workflows/`** = prošlá mailová a Basecamp vlákna, která definují workflow agendy (termíny, kroky, výpočty, rozhodnutí). Jeden `.md` na vlákno nebo téma, s odkazem na zdroj a datem, fakta se značkou autora a data, často s odkazem na soubor v `../../podklady/` | script (existence, zdroj), obsah úsudek |
+| D13 | **`<agenda>/filtry/`** = filtry a reporty Power Reportingu, které k agendě máme (na kterékoli instanci). Jedna podsložka na filtr, pojmenovaná podle filtru (malá písmena, pomlčky, např. `m1100-upominky`, `kontrola-navolavani`). Ve filtru povinně `README.md` (účel, instance, umístění v PR, procedura `filter.ft…`, stav: návrh / test bubela / založeno, zdroj zadání, historie změn), volitelně `filtr.sql` (tělo dotazu), další `.md` a podsložka `export/` s JSON exporty a importy z PR (`<yyyymmdd>-<instance>.json`), která je v `.gitignore` (exporty z PR do gitu nejdou). Filtr, který ještě neexistuje, je tu jako návrh se stavem „návrh“ | script (struktura), obsah úsudek |
 
 ## Upřesnění
 
@@ -45,6 +48,9 @@ kostra D8 platí jen pro agendy.
   vlastního `src/` (`main.py` + `src/`).
 - **D2 nehlásí:** `roadmap.md` / `todo.md` v kořeni automatizace (D9) a `roadmap.md` / `todo.md` / `projekt-*.md` v `src/<podprojekt>/docs/` — podadresář
   `src/` smí být malý projekt sám o sobě (vlastní výstup, dashboard) s vlastním plánem.
+- **D11 a D12** platí jen pro agendy. `podklady/` se do `docs/` nepřesouvá (D4 je nehlásí): jsou to vstupy
+  od klienta mimo git, `docs/` je náš text v gitu. Soubor v `docs/workflows/` cituje podklad cestou
+  `../../podklady/<soubor>`, obsah podkladu nekopíruje.
 - **`backup/`** se při kontrole neprochází — zálohy smí obsahovat kopie čehokoli.
   Skill do `backup/` nikdy nic nenavrhuje přesunout; archiv patří do `src/archiv/` (kód)
   nebo `docs/archiv/` (dokumenty).

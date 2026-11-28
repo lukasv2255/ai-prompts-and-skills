@@ -41,10 +41,10 @@
 
 ## Prostředí — dvě zařízení
 
-Pracuji na **dvou počítačích**, projekty mezi nimi synchronizuje **git** (Google Drive je od 19-10-2026 odpojený):
+Pracuji na **dvou počítačích**, ale projekty žijí jen na Macu (Google Drive je od 19-10-2026 odpojený):
 
-- **Mac** — primární. Projekty jsou lokálně v domovské složce (`~/<projekt>`, např. `~/trading`, `~/muj-brand`, `~/ai-prompts-and-skills`).
-- **Windows** — druhé PC.
+- **Mac (mini)** — primární a jediné místo, kde se commituje a pushuje. Projekty jsou lokálně v domovské složce (`~/<projekt>`, např. `~/trading`, `~/muj-brand`, `~/ai-prompts-and-skills`).
+- **Windows** — druhé PC, pracuje se z něj **jen přes SSH na Mac mini**. Na Windows nic necommituj ani nepushuj a nezakládej tam klon repa; soubory uprav na Macu přes SSH a git (commit, push, pull) spouštěj taky na Macu přes SSH. Důvod: 21-11-2026 session na Windows upravila soubory na Macu přes SSH a zároveň tytéž změny pushnula z vlastního klonu na Windows. Na Macu pak byly stejné změny necommitnuté a při rebase to skončilo konflikty a ztraceným pravidlem v CLAUDE.md.
 - Staré AI-brand podprojekty (svetlana, venture, collectio, judikatura-demo) a `_old` jsou archivované v `~/muj-brand-archiv/`.
 - Žádný adresář `~/claude-code/` ani `~/Můj disk/` se nepoužívá.
 
@@ -62,6 +62,7 @@ Pracuji na **dvou počítačích**, projekty mezi nimi synchronizuje **git** (Go
 - Kód musí být čitelný po měsíci bez kontextu.
 - **Ukazuj průběh** — při delším úkolu průběžně reportuj co děláš, ne až na konci.
 - Ověř každý smysluplný celek změn způsobem odpovídajícím riziku; související drobné úpravy lze ověřit společně.
+- **Hotovou automatizaci (E-machine, workflow, cron…) upravuj na místě, nikdy ji nemaž a nestav znovu** — ani kvůli testu. Změnu udělej plánem úprav existující automatizace (vstupy, vazby), test pusť nad ní. Přestavba ztratí ID kroků, historii běhů a ruční úpravy (Lukáš 11-11-2026).
 
 ## Automatická volba workflow
 

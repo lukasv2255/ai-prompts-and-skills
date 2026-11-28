@@ -50,6 +50,13 @@
   }
   /* V tisku (PDF) rozbal všechny podrobnosti — sbalený details by se nevytiskl. */
   @media print{ details::details-content{content-visibility:visible;display:block} summary{display:none} }
+  /* Poznámky: pole u každé karty + společné pole na konci, ukládá se v prohlížeči. */
+  textarea.note{display:block;width:100%;margin-top:12px;min-height:64px;padding:10px 14px;
+       border:1px dashed var(--border);background:#FFFDF8;color:var(--text);resize:vertical;
+       font-family:Outfit,system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.5}
+  textarea.note:focus{outline:none;border:1px solid var(--accent)}
+  textarea.note.big{min-height:160px;margin-top:16px}
+  @media print{ textarea.note{border:1px solid var(--border)} textarea.note:placeholder-shown{display:none} }
 </style>
 </head>
 <body>
@@ -69,6 +76,7 @@
       <summary>Podrobnosti</summary>
       <p class="empty">Zatím nic.</p>
     </details>
+    <textarea class="note" placeholder="Poznámky…"></textarea>
   </div>
 </div>
 
@@ -81,6 +89,7 @@
       <summary>Podrobnosti</summary>
       <p class="empty">Zatím nic.</p>
     </details>
+    <textarea class="note" placeholder="Poznámky…"></textarea>
   </div>
 </div>
 
@@ -93,9 +102,21 @@
       <summary>Podrobnosti</summary>
       <p class="empty">Zatím nic.</p>
     </details>
+    <textarea class="note" placeholder="Poznámky…"></textarea>
   </div>
 </div>
 
+<h2>Poznámky</h2>
+<textarea class="note big" placeholder="Poznámky ze schůzky…"></textarea>
+
 </div>
+<script>
+// Poznámky se ukládají v tomto prohlížeči (localStorage), klíč = adresa stránky + pořadí pole.
+document.querySelectorAll('textarea.note').forEach(function(el,i){
+  var key='tahak:'+location.pathname+':'+i;
+  try{ el.value=localStorage.getItem(key)||''; }catch(e){}
+  el.addEventListener('input',function(){ try{ localStorage.setItem(key,el.value); }catch(e){} });
+});
+</script>
 </body>
 </html>

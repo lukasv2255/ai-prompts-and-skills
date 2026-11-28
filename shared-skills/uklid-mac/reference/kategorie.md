@@ -28,6 +28,7 @@ splnilo účel a leží tam navždy.
 | Osamocené `.crash` / `.diag` reporty starší než rok | Nikdo je nikdy neotevře. |
 | `$(getconf DARWIN_USER_TEMP_DIR)/../X/*.code_sign_clone/code_sign_clone.*`, které nedrží žádný proces (`lsof`) | APFS klon aplikace, který si Chrome (a jeho kopie) vytvoří při každém startu. Při násilném ukončení (scraper, SIGKILL) zůstane ležet. Po updatu Chrome drží klony staré verze reálné místo. `du` velikost přehání (sdílené bloky) — skutečnou úsporu ukáže až `df`. Klony otevřené běžícím procesem nemazat. |
 
+| `~/Library/Application Support/Claude/claude-code/<stará verze>` a `~/.claude/remote/ccd-cli/<stará verze>`, kterou nedrží žádný proces (`ps aux`) | Desktop app si nechává předchozí verzi Claude Code CLI. Po přechodu na novou se stará nespouští. Běžící verzi nemazat. |
 ---
 
 ## 🟡 B — znovustažitelné (NENAVRHUJ, jen vypiš s cenou)
@@ -54,6 +55,10 @@ která už na indexu není.
 | Cache prohlížeče | Weby se načtou pomaleji, dokud se cache nenaplní. | stovky MB |
 | Chrome profily pro automatizaci (CDP, scrapery) | **Smazáním zmizí i přihlášení.** Scraper pak potřebuje nový login. Správné řešení je smazat uvnitř profilu jen `Default/Cache` a `Default/Code Cache`, ne celý profil. | viz poznámka níže |
 
+| `~/Library/Caches/<app>/org.sparkle-project.Sparkle/Installation` s čerstvým datem | Sparkle má stažený **čekající** update (např. ChatGPT.app). Smazáním se stáhne znovu. Až po instalaci updatu je to A. | GB |
+| `~/Library/Caches/*.ShipIt` s čerstvou složkou `update.*` | Čekající update, ne starý balík — po smazání se stáhne znovu. | stovky MB |
+| `~/.cache/huggingface/hub` | Modely (např. whisper-large-v3) se při dalším použití stáhnou znovu. Ověř, jestli je nějaký agent (diktafon) používá. | GB |
+| `~/Library/Application Support/Google/GoogleUpdater/crx_cache` | Cache instalátoru Chrome pro updater; při dalším updatu se stáhne znovu. | stovky MB |
 ---
 
 ## 🔴 C — data (nikdy nemazat)
@@ -105,3 +110,9 @@ Nenulový `exit` v `launchctl list` znamená opakovaný restart v cyklu. Řeš p
 neodstraňuj job automaticky — může to být něco, co uživatel potřebuje.
 Exit `78` bývá chyba konfigurace, `1` obecná chyba, záporná čísla jsou signály
 (`-9` SIGKILL = často došla paměť, `-15` SIGTERM = někdo ho ukončil).
+
+### Sandbox kontejnery chráněné TCC
+`~/Library/Containers/<app>/Data` (např. UTM) může shellu vracet `Operation not permitted`.
+`du` pak ukáže pár KB a `ls` „total 0“, i když je uvnitř desítky GB (virtuál `Windows.utm`
+~30 GB). Prázdný kontejner proto nehlas, dokud obsah neověříš přes Finder:
+`osascript -e 'tell application "Finder" to get name of every item of (POSIX file "<cesta>/Data/Documents" as alias)'`.

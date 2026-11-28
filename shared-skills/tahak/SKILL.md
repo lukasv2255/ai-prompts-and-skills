@@ -23,9 +23,12 @@ Stránka má nadpis, řádek s účastníky a tři sekce podle průběhu schůzk
 | **Průběžně** | co zmíním, když přijde řeč na dané téma (reakce na mail, postoj) | pomlčka `—` |
 | **Závěr** | moje dotazy, očíslované KPI od 1 | číslo |
 
-Každá karta má jednu větu (co chci, na co se ptám) a pod ní sbalenou nabídku
-**Podrobnosti** s odrážkami. Nic dalšího. Sekci, do které uživatel nic nedal,
-vynech celou.
+Každá karta má jednu větu (co chci, na co se ptám), pod ní sbalenou nabídku
+**Podrobnosti** s odrážkami a **pole na poznámky** (`<textarea class="note">`).
+Na konci stránky je vždy sekce **Poznámky** s velkým polem na poznámky ze schůzky.
+Poznámky se ukládají v prohlížeči (localStorage, skript v šabloně). Pole jsou
+povinná v každém taháku, i u nových karet (Lukáš 12-11-2026). Sekci, do které
+uživatel nic nedal, vynech celou (sekce Poznámky zůstává vždy).
 
 Layout je hotový v `template.html` (design systém projektu AI-brand: DM Serif
 Display / Outfit / JetBrains Mono, béžové pozadí, bez stínů, mobil pod 640 px).
@@ -33,7 +36,8 @@ Display / Outfit / JetBrains Mono, béžové pozadí, bez stínů, mobil pod 640
 ## Tvrdá pravidla (nikdy neporušit)
 
 1. **Obsah je jen od uživatele.** Nepřidávej vlastní analýzu, výhody/nevýhody,
-   doporučení, otázky ani pole na odpovědi, pokud o ně výslovně neřekne.
+   doporučení ani otázky, pokud o ně výslovně neřekne. Poznámková pole
+   ze šablony nejsou vlastní obsah, patří tam vždy.
    I když v projektu najdeš relevantní podklady, do taháku je sám nedávej.
    Odkaz na podklad, který uživatel v taháku zmínil, za vlastní obsah nepočítej.
 2. **Text uživatele zachovej.** Jen mírně zkrať (vyhoď vatu a opakování),

@@ -3,7 +3,8 @@ name: stabni-kultura
 description: >
   Zkontroluje stábní kulturu složek v projektech aktuálního VS Code workspace podle
   pravidel v PRAVIDLA.md (docs/ jen statické, povinné projekt-<jméno>.md / roadmap.md /
-  todo.md, backup/ v každém projektu a agendě, statické soubory v docs/ s podadresáři, kód jen v src/).
+  todo.md, backup/ v každém projektu a agendě, statické soubory v docs/ s podadresáři, kód jen v src/,
+  v agendě podklady/ mimo git a docs/workflows/ s prošlými vlákny).
   Upozorňuje na porušení a ke každému dává dva návrhy opravy; přesune až po výslovném
   potvrzení konkrétního návrhu. Nic nemaže.
   Použij kdykoliv uživatel říká: "zkontroluj stábní kulturu", "je tu pořádek ve složkách?",
@@ -38,7 +39,7 @@ najde od aktuální složky nahoru.
    např. „přesunout do `tools/`“ / „přidat složku do výjimek“). U návrhu přesunu uveď,
    co by se muselo změnit s ním (odkazy na starou cestu v kódu, launchd plistech,
    CLAUDE.md / AGENTS.md) a jestli položka patří k něčemu, co právě běží.
-   Pořadí: D1 s automatizací, D2/D3, D5, D6, D7, D8, D9, nakonec D4. Souhrn s počty na začátku.
+   Pořadí: D1 s automatizací, D2/D3, D5, D6, D7, D8, D9, D11, D12, D13, nakonec D4. Souhrn s počty na začátku.
 6. Skonči a čekej. Nic neprováděj, dokud uživatel nepotvrdí konkrétní návrh
    číslem a písmenem (např. „3A“, „1B a 2A“). Holé „y“ bez čísel nestačí — zeptej se, které.
 

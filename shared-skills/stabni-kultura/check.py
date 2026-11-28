@@ -51,7 +51,8 @@ META_SOUBORY = {"readme.md", "claude.md", "agents.md", "skill.md", "changelog.md
 # (ty by v docs/ porušily D1). Rozšiřuje se per projekt klíčem "vyjimky" v projekty.json.
 D4_VYJIMKY = {"web", "site", "public", "static", "templates", "sablony", "prompty", "prompts",
               "skills", "styles", "src", "tests", "reports", "reporty", "digests", "prilohy",
-              "logs", "data", "output", "state", "obsah", "tasks", "sablony-evolio", "automatizace"}
+              "logs", "data", "output", "state", "obsah", "tasks", "sablony-evolio", "automatizace",
+              "podklady", "filtry"}
 # D7: složka vzorů pro Evolio jedné agendy — pevná struktura, se kterou pracují skilly evolio-sablona*
 SABLONY_EVOLIO = "sablony-evolio"
 SE_KOREN_SOUBORY = {"workflow.md", "pravidla-agendy.md"}
@@ -59,7 +60,15 @@ SE_VZOR_JMENO = re.compile(r"^\d{2}-[a-z0-9-]+$")
 SE_VZOR_POVINNE = {"zdroj.md", "mapovani-parametru.md"}
 SE_VZOR_SLOZKY = {"predloha", "hotove", "hotove-stare", "revize"}
 # D8: kostra právní agendy — povinné složky; src/ je volitelné (jen kde je kód, D6)
-KOSTRA_AGENDY = ("backup", "docs", "automatizace", "sablony-evolio", "prompty")
+KOSTRA_AGENDY = ("backup", "docs", "automatizace", "sablony-evolio", "prompty", "podklady", "filtry")
+# D13: filtry/ agendy = filtry a reporty Power Reportingu, podsložka na filtr s README.md a exportem
+FILTRY = "filtry"
+FILTR_SLOZKY = {"export"}
+# D11: podklady/ agendy = dokumenty od klienta a kanceláře (Word, tabulky, PDF); mimo git, žádný kód
+PODKLADY = "podklady"
+# D12: docs/workflows/ agendy = prošlá vlákna (mail, Basecamp), která definují workflow, se zdrojem
+WORKFLOWS = "workflows"
+ZDROJ_ODKAZ = re.compile(r"https?://|^\s*\**zdroj", re.I | re.M)
 KOSTRA_VOLITELNE = {"src"}
 # D9: každá automatizace (podsložka automatizace/) má v kořeni tyhle čtyři soubory
 AUTOMATIZACE = "automatizace"
@@ -114,6 +123,17 @@ def projdi(koren: Path, vynechat: set[Path] = frozenset()):
         dirnames[:] = [d for d in dirnames if d not in PRESKOCIT and not d.startswith(".")
                        and Path(dirpath) / d not in vynechat]
         yield Path(dirpath), filenames
+
+
+def ignorovano_gitem(cesta: Path) -> bool:
+    """True, když je cesta v .gitignore; mimo git repo se nehlásí nic."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "-C", str(cesta.parent), "check-ignore", "-q", str(cesta) + "/"],
+                           capture_output=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return True
+    return r.returncode != 1   # 0 = ignorováno, 1 = neignorováno, 128 = není git
 
 
 def je_skript_nebo_log(nazev: str) -> bool:
@@ -316,6 +336,57 @@ def zkontroluj(projekt: Path, nast: dict, automatizace) -> list[dict]:
                 if not p.name.startswith(".") and p.is_file() and p.name.lower() not in META_SOUBORY:
                     nalez("D8", p, "v prompty/ jsou jen podadresáře pojmenované podle promptu")
 
+    # D11: podklady/ agendy jen dokumenty a mimo git; D12: docs/workflows/ s aspoň jedním .md se zdrojem
+    for a in agendy:
+        kde = projekt / a
+        if not kde.is_dir():
+            continue
+        pod = kde / PODKLADY
+        if pod.is_dir():
+            if not ignorovano_gitem(pod):
+                nalez("D11", pod, "podklady/ nejsou v .gitignore (dokumenty klienta nepatří do gitu)")
+            for slozka, soubory in projdi(pod):
+                for s in soubory:
+                    if Path(s).suffix.lower() in KOD_PRIPONY or je_skript_nebo_log(s):
+                        nalez("D11", slozka / s, "v podklady/ jsou jen dokumenty, kód patří do src/")
+        wf = kde / "docs" / WORKFLOWS
+        if not wf.is_dir():
+            nalez("D12", wf, "chybí docs/workflows/ (prošlá vlákna, která definují workflow agendy)")
+            continue
+        md = sorted(q for q in wf.rglob("*.md") if not q.name.startswith("."))
+        if not md:
+            nalez("D12", wf, "docs/workflows/ je prázdné")
+        for q in md:
+            try:
+                text = q.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            if not ZDROJ_ODKAZ.search(text):
+                nalez("D12", q, "chybí zdroj (odkaz na vlákno nebo řádek „Zdroj:“)")
+
+    # D13: filtry/<filtr>/ s README.md; v kořeni filtry/ jen podsložky, ve filtru jen .md, .sql a export/
+    for a in agendy:
+        fl = projekt / a / FILTRY
+        if not fl.is_dir():
+            continue
+        for p in fl.iterdir():
+            if p.name.startswith(".") or p.name.lower() in META_SOUBORY:
+                continue
+            if p.is_file():
+                nalez("D13", p, "v kořeni filtry/ jsou jen podsložky, jedna na filtr")
+                continue
+            if not (p / "README.md").is_file():
+                nalez("D13", p / "README.md", "chybí dokumentace filtru")
+            for q in p.iterdir():
+                if q.name.startswith("."):
+                    continue
+                if q.is_dir() and q.name in FILTR_SLOZKY and not ignorovano_gitem(q):
+                    nalez("D13", q, "export/ není v .gitignore (exporty z Power Reportingu nepatří do gitu)")
+                elif q.is_dir() and q.name not in FILTR_SLOZKY:
+                    nalez("D13", q, "ve filtru je jen podsložka export/ (JSON z Power Reportingu)")
+                elif q.is_file() and q.suffix.lower() not in {".md", ".sql"}:
+                    nalez("D13", q, "ve filtru jen README.md, další .md a .sql; exporty do export/")
+
     # D7: struktura sablony-evolio/ (kořen: dva .md + složky vzorů; vzor: zdroj, mapování, pracovní podsložky)
     for se, _ in projdi(projekt, vnorene):
         if se.name != SABLONY_EVOLIO:
@@ -392,7 +463,7 @@ def main():
         celkem += len(nalezy)
         stav = "✅" if not nalezy else f"❌ {len(nalezy)}"
         print(f"\n## {Path(projekt).name}  {stav}   ({projekt})")
-        for pravidlo in ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10"):
+        for pravidlo in ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12"):
             pn = [n for n in nalezy if n["pravidlo"] == pravidlo]
             if not pn:
                 continue
