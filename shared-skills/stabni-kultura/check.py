@@ -73,6 +73,13 @@ KOSTRA_VOLITELNE = {"src"}
 # D9: každá automatizace (podsložka automatizace/) má v kořeni tyhle čtyři soubory
 AUTOMATIZACE = "automatizace"
 AUTOMATIZACE_POVINNE = ("README.md", "roadmap.md", "todo.md", "workflow.md")
+# D14: struktura automatizace — v kořeni jen soubory D9, zbytek v těchto složkách
+AUTOMATIZACE_SLOZKY = {"prompt", "emachine", "testy", "docs", "bugs", "podezreni"}
+AUTOMATIZACE_S_README = ("prompt", "emachine", "testy", "bugs", "podezreni")
+PROMPT_VERZE = re.compile(r"^v\d{2}$")
+PROMPT_VERZE_POVINNE = ("prompt.md", "README.md")
+# D6: v automatizaci smí být kód jen ve složkách, které sestavují plány a pouštějí testy
+AUTOMATIZACE_KOD = {"emachine", "testy"}
 
 
 def rozbal(cesta: str) -> Path:
@@ -282,6 +289,27 @@ def zkontroluj(projekt: Path, nast: dict, automatizace) -> list[dict]:
                 povolene.add(a / soubor)
                 if not (a / soubor).is_file():
                     nalez("D9", a / soubor, "chybí povinný soubor automatizace")
+            # D14: struktura automatizace
+            for p in sorted(a.iterdir()):
+                if p.name.startswith("."):
+                    continue
+                if p.is_file() and p.name not in AUTOMATIZACE_POVINNE:
+                    nalez("D14", p, "soubor v kořeni automatizace — patří do docs/<podadresář>, testy/ nebo emachine/")
+                elif p.is_dir() and p.name not in AUTOMATIZACE_SLOZKY:
+                    nalez("D14", p, "složka mimo strukturu automatizace (%s)" % ", ".join(sorted(AUTOMATIZACE_SLOZKY)))
+            for s in AUTOMATIZACE_S_README:
+                if (a / s).is_dir() and not (a / s / "README.md").is_file():
+                    nalez("D14", a / s / "README.md", "chybí README.md složky %s/" % s)
+            if (a / "docs").is_dir():
+                for p in (a / "docs").iterdir():
+                    if p.is_file() and not p.name.startswith("."):
+                        nalez("D14", p, "volně v kořeni docs/ automatizace — patří do podadresáře (reporty/, analyzy/…)")
+            if (a / "prompt").is_dir():
+                for v in sorted((a / "prompt").iterdir()):
+                    if v.is_dir() and PROMPT_VERZE.match(v.name):
+                        for soubor in PROMPT_VERZE_POVINNE:
+                            if not (v / soubor).is_file():
+                                nalez("D14", v / soubor, "chybí v adresáři verze promptu")
 
     koreny_docs = {kde / "docs" for kde, _ in jednotky}
     for slozka, soubory in projdi(projekt, vnorene):
@@ -312,6 +340,8 @@ def zkontroluj(projekt: Path, nast: dict, automatizace) -> list[dict]:
             # D6: kód mimo src/. Vstupní bod vedle vlastního src/ (main.py + src/) je v pořádku.
             if (not v_docs and Path(nizke).suffix in KOD_PRIPONY
                     and "src" not in casti and not any(c.lower() in D6_VYJIMKY for c in casti)
+                    and not any(c == AUTOMATIZACE and len(casti) > i + 2 and casti[i + 2] in AUTOMATIZACE_KOD
+                                for i, c in enumerate(casti))
                     and not (slozka / "src").is_dir()):
                 nalez("D6", cesta, "kód mimo src/")
 
@@ -463,7 +493,7 @@ def main():
         celkem += len(nalezy)
         stav = "✅" if not nalezy else f"❌ {len(nalezy)}"
         print(f"\n## {Path(projekt).name}  {stav}   ({projekt})")
-        for pravidlo in ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12"):
+        for pravidlo in ("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13", "D14"):
             pn = [n for n in nalezy if n["pravidlo"] == pravidlo]
             if not pn:
                 continue
