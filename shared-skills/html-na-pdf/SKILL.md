@@ -49,4 +49,7 @@ Jedno místo, kudy vzniká PDF z HTML. Volají ho i jiné skilly (`report-mesicn
 - PDF je výstup — ukládá se k dokumentu (do `docs/…` projektu), skript zůstává tady.
 - Do projektu se nepíše vlastní PDF generátor (WeasyPrint, kopie `pdf.py`…); co skript
   neumí, se doplní sem pro všechny.
+- Když stránku pro PDF píšeš sám (jednostránkový report), nedávej pod nadpis podtitul se zdrojem
+  a obdobím ani patičku o metodice („Posouzeno z…“, „Podrobnosti: <soubor>“). Jen nadpis a obsah
+  (Lukáš 10-12-2026).
 - Vyžaduje nainstalovaný Google Chrome (Mac i Windows; na Linuxu `google-chrome`/`chromium`).

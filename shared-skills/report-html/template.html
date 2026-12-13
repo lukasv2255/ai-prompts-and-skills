@@ -100,8 +100,19 @@ details.tech .body p:last-child,details.tech .body ul:last-child{margin-bottom:1
   nav a{padding:4px 0}
   main{padding:32px 20px 80px}
 }
+/* jen v tisku / jen na webu (např. odkaz místo celého promptu v PDF) */
+.jen-tisk{display:none}
 @media print{
-  @page{margin:14mm}
+  @page{size:A4;margin:14mm}
+  html,body{font-size:11.5px;line-height:1.4}
+  .jen-tisk{display:block} .bez-tisku{display:none!important}
+  /* technické rolety jsou v PDF rozbalené (PDF sbalování neumí) */
+  details.tech::details-content{content-visibility:visible!important;display:block!important}
+  details.tech>*{display:block!important}
+  details.tech>summary::before{content:none}
+  /* žádné posuvníky v PDF: dlouhé bloky a tabulky v plné délce */
+  pre,.tablewrap{max-height:none!important;overflow:visible!important}
+  pre{white-space:pre-wrap}
   .shell{display:block}
   aside{position:static;height:auto;background:none;color:var(--text);padding:0 0 20px;
     border-bottom:2px solid var(--primary)}
@@ -138,6 +149,8 @@ details.tech .body p:last-child,details.tech .body ul:last-child{margin-bottom:1
 </div>
 
 <script>
+// tisk: otevřít všechny technické rolety (pojistka k CSS ::details-content)
+addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
 // prezentační režim: vidět je vždy jen jedna sekce, přepíná se navigací nebo šipkami
 const links = [...document.querySelectorAll('#nav a')];
 const sections = [...document.querySelectorAll('main section')];

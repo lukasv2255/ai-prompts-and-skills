@@ -48,7 +48,7 @@ Není to faktura ani deník úkonů.
 - **Blok** = karta:
   - `<h2>N) Název bloku (XX h)</h2>`: **hodiny v závorce za nadpisem, bez sazeb.**
     Sazby a částky do reportu nepatří, pokud je uživatel výslovně nechce.
-  - vlevo graf `% hotovo` (bez legendy, všechny grafy stejně velké), vpravo tři sekce `Hotové` / `Zbývá` / `Budoucí projekty`.
+  - vlevo graf `% hotovo` (bez legendy, bez nadpisu a bez popisku „hotovo“, uvnitř jen číslo %; název bloku je v `<h2>`; všechny grafy stejně velké), vpravo tři sekce `Hotové` / `Zbývá` / `Budoucí projekty`.
   - Hotové: věcně, co vzniklo. Konkrétní dílčí výsledek uveď tučným štítkem:
     `<strong>Dílčí projekt:</strong>` (konkrétní zakázka uvnitř bloku) nebo
     `<strong>Dílčí výstup:</strong>` (zjištění, číslo, měření).

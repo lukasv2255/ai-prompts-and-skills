@@ -96,9 +96,33 @@ Endpointy, názvy metod, kód, ID, session/cookies, launchd apod. **nemazat, ale
 do `<details class="tech">` — sbalené defaultně, **přímo v sekci, kam patří**:
 
 ```html
-<details class="tech"><summary>Technická poznámka</summary><div class="body">
+<details class="tech"><summary>Technická poznámka: data pro agenta</summary><div class="body">
   <p>… technický detail …</p>
 </div></details>
+```
+
+**Nadpis rolety je vždy `Technická poznámka: <téma>`**, téma malým písmenem
+(„Technická poznámka: jak se měřilo“). Žádné jiné předpony („Technické provedení:“,
+„Jak se…“ bez předpony) ani holé „Technická poznámka“ bez tématu. V PDF jsou rolety
+rozbalené, nadpis je jediné, co je odliší od hlavního textu.
+
+## Tisk a PDF
+
+PDF (skill `html-na-pdf`) se tiskne z téhož HTML; tiskové styly jsou hotové v `template.html`,
+nepřepisuj je:
+
+- A4, menší písmo pro tisk, celý report se všemi sekcemi,
+- technické rolety rozbalené (PDF sbalování neumí; CSS `::details-content` + `beforeprint`),
+- bloky `pre` a tabulky bez posuvníku, v plné délce.
+
+Velmi dlouhý obsah (celé znění promptu, výpis SQL) dej do rolety s třídou `bez-tisku`
+a do PDF místo něj krátký odkaz s třídou `jen-tisk`, kde ho čtenář najde. Do Evolia nejde
+přímý hyperlink (AI šablony nemají vlastní adresu), uveď cestu v UI a název:
+
+```html
+<p class="jen-tisk">Celé znění promptu v12: Evolio springwalk › odpověď na e-mail › AI ›
+  Využijte připravené koncepty › <strong>UD mimosoud - příprava e-mailu</strong></p>
+<details class="tech bez-tisku"><summary>Technická poznámka: celé znění promptu v12</summary>…</details>
 ```
 
 ---

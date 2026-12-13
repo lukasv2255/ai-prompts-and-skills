@@ -9,7 +9,8 @@
         "fincollect",
         "reditas",
         "twisto",
-        "inbank"
+        "inbank",
+        "evolio/fieldcollect/pohledavky"
       ],
       "prvky": [
         "evolio",
@@ -23,6 +24,9 @@
       ],
       "vyjimky": [
         "procedury"
+      ],
+      "_d1_vyjimky": [
+        "docs/transkripty/diktafon: server diktafonu (~/diktafon/src/agent/prepis, launchd com.lukas.diktafon-prepis) sem píše přepis jen během nahrávky, hotový přepis se nemění; ostatní přepisy schůzek jsou taky v docs/transkripty/. Rozhodnutí 04-12-2026 (stábní kultura 1B), check.py ho dál hlásí jako kandidáta D1."
       ]
     },
     "~/muj-brand": {
@@ -57,6 +61,11 @@
     "~/trading": {
       "vyjimky": [
         "statements"
+      ]
+    },
+    "~/diktafon": {
+      "vyjimky": [
+        "prepisy"
       ]
     }
   }

@@ -85,5 +85,6 @@
   "skipDangerousModePermissionPrompt": true,
   "theme": "light",
   "switchModelsOnFlag": false,
+  "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true
 }

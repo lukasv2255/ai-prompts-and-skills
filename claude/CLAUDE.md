@@ -15,6 +15,7 @@
 - **Vždy se nejdřív pokus věc vyřešit sám** — stáhnout soubor, nainstalovat balíček, spustit příkaz, dohledat dokument. Nikdy neříkej "stáhni to a napiš stazeno", "nainstaluj X a dej vědět", "udělej to ručně a pak pokračuju". Zkus všechny cesty, které máš k dispozici (Bash, API, MCP, curl, alternativní zdroj), a teprve když opravdu žádná nefunguje, řekni **proč** to nejde a co konkrétně potřebuješ — jednou, stručně, ne jako výchozí postup.
 - Vysvětluj **proč**, nejen co — cílem je pochopení, ne jen funkční kód.
 - Když si nejsi jistý, řekni to — nehavluj.
+- **`pbcopy` vždy s UTF-8 locale:** `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 … | pbcopy` a obsah ověř přes `pbpaste` se stejným locale. Bez toho se diakritika rozbije na MacRoman (09-10-2026).
 - **Stav z poznámek není dnešní stav.** Tahák, handover nebo starší poznámka popisuje stav k datu svého vzniku. Než z ní napíšeš, jak to *teď* funguje nebo co mi chybí (hlavně v textu, který posílám jiným lidem), podívej se na datum a na novější práci v repu. Když to nejde ověřit, napiš „podle poznámky z <datum>“, nevydávej to za současnost. (Příklad: tvrzení „sloupce ověřuju generováním dokumentu“ z taháku pro Radima, když už dokumenty přes SQL dotazy běžně generuju, 21-10-2026.)
 - Dodržuj dohodnutý rozsah zadání; nepřidávej nevyžádané funkce.
 - Pokud první zpráva obsahuje pouze obrázek nebo odkaz bez kontextu — nereaguj hned, počkej na další zprávu s otázkou nebo úkolem. Případně se zeptej: "Co s tím mám udělat?" Výjimka: pokud je to **screenshot v probíhající session**, automaticky se podívej na UI a identifikuj chybu nebo problém související s aktuálně řešenými věcmi.
@@ -26,6 +27,8 @@
 - **Kdykoliv chci vidět, jak vypadá webová stránka / UI**, vždy mi dej funkční klikací odkaz na `http://localhost:<port>`. Když server neběží, sám ho spusť (nebo naserviruj statický build na volném portu) a teprve pak pošli odkaz.
 - **Statický HTML náhled servíruj vždy přes `~/ai-prompts-and-skills/shared-skills/_shared/serve.sh <složka> [soubor]`, ne ručním `python3 -m http.server`.** Skript drží pravidlo *jedna složka = jeden stálý port* a běžící server pro tutéž složku znovupoužije, takže regenerace neplodí nový port a nehromadí se duplicitní servery. Vypíše hotovou URL — tu pošli. (Dev servery s vlastním workflow — vite, uvicorn… — spouštěj dál po svém.)
 - Pro náhled webového UI používej localhost; běžné soubory odkazuj klikací cestou.
+- **Webové odkazy nikdy neotevírej v panelu vedle chatu** (vestavěný Browser pane: `preview_start`, `navigate`, `show_pane preview`). Pošli jen klikací hypertextový odkaz, otevřu si ho sám v Chromu. Server spouštěj přes Bash / `serve.sh`, ne přes `preview_start`. Důvod: panel se otevíral nečekaně a já chci weby v Chromu (05-12-2026).
+- **PDF naopak vždy otevři v panelu vedle chatu** — jakmile PDF vyrobíš nebo na něj odkazuješ, otevři ho přes `show_pane` (pane `file`, `path` k PDF). Panel umí jen soubory uvnitř složky session; PDF mimo ni (nebo když se v panelu nezobrazí) pošli přes `SendUserFile`. K tomu vždy i klikací cestu. (05-12-2026)
 - **Nedělej žádné vizuální kontroly sám** (Playwright, screenshoty, preview snapshoty), pokud o to výslovně nepožádám. Stačí spustit server na localhostu a poslat mi odkaz — vizuální kontrolu si udělám já.
 - Když řešíme **obrázky, videa nebo vizuální změny v UI** — vždy automaticky přidej odkaz kde lze výsledek vidět (např. `http://localhost:3000`). Neptej se, rovnou přidej.
 
@@ -62,7 +65,9 @@ Pracuji na **dvou počítačích**, ale projekty žijí jen na Macu (Google Driv
 - Kód musí být čitelný po měsíci bez kontextu.
 - **Ukazuj průběh** — při delším úkolu průběžně reportuj co děláš, ne až na konci.
 - Ověř každý smysluplný celek změn způsobem odpovídajícím riziku; související drobné úpravy lze ověřit společně.
+- **Závěr ověř dřív, než ho napíšeš.** Odhad nevydávej za zjištění. Když párování nebo hypotéza nesedí s daty, chyba je nejspíš v párování: přepočítej z aktuálních dat, nedovysvětluj (springwalk 12-10-2026).
 - **Hotovou automatizaci (E-machine, workflow, cron…) upravuj na místě, nikdy ji nemaž a nestav znovu** — ani kvůli testu. Změnu udělej plánem úprav existující automatizace (vstupy, vazby), test pusť nad ní. Přestavba ztratí ID kroků, historii běhů a ruční úpravy (Lukáš 11-11-2026).
+- **Co náš nástroj (sonda, skript, klient) zatím neumí, není stopka.** Nepiš „sám to doplnit nemůžeš, protože sonda X neumí“. Rozšíření vlastních nástrojů je běžná cesta: navrhni ho jako řešení (např. nové pravidlo v `src/zapis/pravidla.py` + řádek whitelistu), s pojistkami nástroje a schválením zápisu jako vždy. Za blokátor označ jen to, co opravdu nejde (oprávnění v systému, rozhodnutí jiného člověka) (Lukáš 10-12-2026).
 
 ## Automatická volba workflow
 
@@ -108,7 +113,7 @@ Pracuji na **dvou počítačích**, ale projekty žijí jen na Macu (Google Driv
 ## Odkazy na soubory (autolink)
 
 - Když požádám o úpravu souboru a vložím cestu / název souboru, v odpovědi vždy automaticky přidej klikací Markdown odkaz na ten soubor s absolutní cestou, bez `file://`.
-- Vždy přidej i plnou cestu v monospace (kvůli snadnému kopírování a kompatibilitě napříč prostředími).
+- Plnou cestu v monospace vedle odkazu neuváděj, stačí klikací odkaz (Lukáš 06-12-2026).
 
 ## Formáty výstupů
 
