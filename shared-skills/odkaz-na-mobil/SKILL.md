@@ -36,6 +36,9 @@ fungovat jen na domácí Wi-Fi.
 
 ## Postup
 
+> **Už veřejná adresa** (nasazený web, Railway, artifact): nic neservíruj ani netuneluj —
+> rovnou krok 7 a odeslání přes iMessage.
+
 1. **Zjisti, co se má servírovat.** Jeden soubor → **zkopíruj ho do scratchpadu
    jako `index.html`** a servíruj tu složku; odkaz je pak holá adresa bez cesty,
    která se dobře posílá. Víc souborů → servíruj složku.
@@ -97,19 +100,18 @@ https://nazev-tunelu.trycloudflare.com
 ```
 ````
 
-K tomu přidej **cestu do iMessage** (jednou, stručně, ne přednáška):
+**A rovnou ho pošli do mobilu přes iMessage** — neptej se a nepiš návod na ruční
+kopírování do Zpráv:
 
-1. Otevřít **Zprávy** na Macu (Command mezerník → „Zprávy“).
-2. Do pole *Komu* napsat **vlastní číslo nebo Apple ID** — sobě iMessage poslat lze,
-   objeví se to na telefonu.
-3. Text vložit přes **Command V** a odeslat.
+```bash
+python3 ~/ai-prompts-and-skills/shared-skills/html-na-pdf/do_mobilu.py --text "<popis>: <url>"
+```
 
-A doplň dvě věci, které ušetří další kolo:
+Posílá se jen na Lukášovo vlastní číslo (`IMESSAGE_TO` nebo `~/.config/do-mobilu/prijemce`).
+Do zprávy přidej, co je potřeba k otevření (např. heslo náhledu). Až když skript selže
+(není macOS, chybí příjemce), napiš ruční postup přes Zprávy.
 
-- Na iPhonu si stránku dát **Sdílet → Přidat na plochu**, ať se nehledá v historii.
-- Kdo má zapnutý **Universal Clipboard** (stejné Apple ID, Bluetooth i Wi-Fi na obou
-  zařízeních), nemusí přes Zprávy vůbec — odkaz je už ve schránce a na iPhonu se
-  vloží dlouhým stiskem → Vložit.
+Doplň jednou větou: na iPhonu si stránku dát **Sdílet → Přidat na plochu**.
 
 ---
 

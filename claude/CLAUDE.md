@@ -126,6 +126,9 @@ Pracuji na **dvou počítačích**, ale projekty žijí jen na Macu (Google Driv
 
 ### Mailové texty a zprávy k odeslání
 
+- **„Odpověď na mail“ / „odpověz“ = hotový výstup podle kanálu, bez ptaní** (17-12-2026): u mailu rovnou **koncept v Gmailu** jako odpověď ve vlákně (skill `koncept-mailu`, `--vlakno`), u Basecampu **naformátovaný post** do chatu (markdown, viz výjimka níž), u Google Chatu **plain text zpráva** v code blocku. Text vypiš i do chatu. Nic neodesílej.
+- **Gmail konektor (MCP) nikdy nepoužívej** (18-12-2026), ani na čtení, ani na koncepty, ani jako záložní cestu. Koncepty jen mým skriptem `src/google/koncept.py` (skill `koncept-mailu`), čtení `src/google/klient.py`. Když skript něco nepustí (doména, příloha), řekni proč a navrhni úpravu skriptu.
+- **Odpověď ve vlákně vždy „odpovědět všem“** (17-12-2026): adresáti = odesílatel a všichni adresáti (Komu, Kopie) poslední zprávy, kromě mě. Kdo nejde přidat (nástroj ho nepustí), vypiš do chatu k ručnímu doplnění.
 - **Mailové texty / texty k odeslání kopíruji přímo z chatu** — kdykoli připravuješ mail, zprávu na LinkedIn, SMS nebo jakýkoli text určený k odeslání jinému člověku, vždy ho do chatu vypiš jako **plain text** v code blocku (` ``` `), bez markdown bulletů (`-`, `*`, `1.`).
 - Místo bulletů použij em dash (`—`) nebo dlouhé pomlčky a hard newlines. Důvod: markdown bullety se v mailových klientech (Gmail, Outlook) renderují jako sloupce vedle sebe a rozbijou layout.
 - Tučný text raději vůbec — ať to vypadá stejně po vložení.

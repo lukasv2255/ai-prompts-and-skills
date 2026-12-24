@@ -32,6 +32,8 @@ ZAKAZANE_PRIPONY = {
     ".sqlite3", ".plist",
 }
 VYHRAZENE = ("todo.md", "roadmap.md")
+# D5 výjimka: přehled ověřeného chování jednotky v kořeni docs/ (Lukáš 18-12-2026)
+PREHLED_CHOVANI = re.compile(r"([a-z0-9-]+-)?overene-chovani\.md")
 # D1: datové soubory, jejichž jméno prozrazuje průběžně přepisovaný stav (ne statický dokument)
 STAV_JMENO = re.compile(r"(progress|state|stav|cache|queue|fronta|seen|checkpoint|last[_-]?run|cursor|\.lock$|\.pid$)", re.I)
 STAV_PRIPONY = {".json", ".jsonl", ".csv", ".tsv", ".txt", ".pid", ".lock", ".pkl"}
@@ -59,6 +61,10 @@ SE_KOREN_SOUBORY = {"workflow.md", "pravidla-agendy.md"}
 SE_VZOR_JMENO = re.compile(r"^\d{2}-[a-z0-9-]+$")
 SE_VZOR_POVINNE = {"zdroj.md", "mapovani-parametru.md"}
 SE_VZOR_SLOZKY = {"predloha", "hotove", "hotove-stare", "revize"}
+# D7: e-mailová / SMS šablona pojmenovaná kódem šablony v Evoliu (TP_E12, TU_SB01, IB_S01, EH_UPO1)
+SE_TEXT_JMENO = re.compile(r"^[A-Z]{2,4}_[A-Z0-9_]+$")
+SE_TEXT_TELO = {"telo.html", "telo.txt"}
+SE_TEXT_SOUBORY = SE_TEXT_TELO | {"predmet.txt"}
 # D8: kostra právní agendy — povinné složky; src/ je volitelné (jen kde je kód, D6)
 KOSTRA_AGENDY = ("backup", "docs", "automatizace", "sablony-evolio", "prompty", "podklady", "filtry")
 # D13: filtry/ agendy = filtry a reporty Power Reportingu, podsložka na filtr s README.md a exportem
@@ -95,13 +101,44 @@ def najdi_workspace(start: Path) -> Path:
     raise SystemExit(f"Nenašel jsem žádný *.code-workspace od {start} nahoru — použij --workspace")
 
 
+def nacti_jsonc(cesta: Path) -> dict:
+    """JSON s komentáři a čárkou na konci (formát *.code-workspace): // a /* */ mimo řetězce pryč."""
+    text, out, i, v_retezci = cesta.read_text(encoding="utf-8"), [], 0, False
+    while i < len(text):
+        c = text[i]
+        if v_retezci:
+            out.append(c)
+            if c == "\\":
+                out.append(text[i + 1:i + 2])
+                i += 1
+            elif c == '"':
+                v_retezci = False
+        elif c == '"':
+            v_retezci = True
+            out.append(c)
+        elif text.startswith("//", i):
+            i = text.find("\n", i)
+            if i == -1:
+                break
+            continue
+        elif text.startswith("/*", i):
+            i = text.find("*/", i) + 2
+            if i == 1:
+                break
+            continue
+        else:
+            out.append(c)
+        i += 1
+    return json.loads(re.sub(r",(\s*[}\]])", r"\1", "".join(out)))
+
+
 def nacti_projekty(workspace: Path) -> dict[Path, dict]:
     """Projekty = složky VS Code workspace; agendy a výjimky z projekty.json.
 
     Repo s nesouvisejícími projekty (klíče "kod" / "staticke" v projekty.json) se rozpadne
     na podprojekty: každý se kontroluje zvlášť a samotné repo jen jako kontejner (D10).
     """
-    ws = json.loads(re.sub(r",(\s*[}\]])", r"\1", workspace.read_text(encoding="utf-8")))
+    ws = nacti_jsonc(workspace)
     nastaveni = {rozbal(c).resolve(): n or {} for c, n in
                  json.loads(REGISTR.read_text(encoding="utf-8")).get("projekty", {}).items()}
     projekty: dict[Path, dict] = {}
@@ -332,7 +369,9 @@ def zkontroluj(projekt: Path, nast: dict, automatizace) -> list[dict]:
                 nalez("D2", cesta, "vyhrazený soubor mimo své místo (nebo špatné jméno)")
                 continue
             if v_docs:
-                if slozka in koreny_docs and cesta not in povolene and not s.startswith("."):
+                # Přehled ověřeného chování modulu (overene-chovani.md, <modul>-overene-chovani.md) smí ležet v kořeni docs/
+                if slozka in koreny_docs and cesta not in povolene and not s.startswith(".") \
+                        and not PREHLED_CHOVANI.fullmatch(nizke):
                     nalez("D5", cesta, "volně v kořeni docs/ — patří do podadresáře")
             elif (Path(nizke).suffix in DOKUMENTY and nizke not in META_SOUBORY
                   and not vyjmuto and not s.startswith(".")):
@@ -427,8 +466,18 @@ def zkontroluj(projekt: Path, nast: dict, automatizace) -> list[dict]:
         for p in polozky:
             if p.is_file() and p.name not in SE_KOREN_SOUBORY:
                 nalez("D7", p, "v kořeni sablony-evolio/ smí být jen workflow.md a pravidla-agendy.md")
+            elif p.is_dir() and SE_TEXT_JMENO.match(p.name):
+                obsah = [q for q in p.iterdir() if not q.name.startswith(".")]
+                if not SE_TEXT_TELO & {q.name for q in obsah if q.is_file()}:
+                    nalez("D7", p / "telo.html", "e-mailová / SMS šablona nemá telo.html ani telo.txt")
+                for q in obsah:
+                    if q.is_dir():
+                        nalez("D7", q, "e-mailová / SMS šablona nemá podsložky")
+                    elif q.name not in SE_TEXT_SOUBORY and q.suffix.lower() not in {".md", ".docx"}:
+                        nalez("D7", q, "v e-mailové / SMS šabloně jen predmet.txt, telo.html|txt, .md a .docx")
             elif p.is_dir() and not SE_VZOR_JMENO.match(p.name):
-                nalez("D7", p, "složka vzoru se jmenuje NN-nazev (číslo, malá písmena, pomlčky)")
+                nalez("D7", p, "složka vzoru se jmenuje NN-nazev (číslo, malá písmena, pomlčky), "
+                               "e-mailová / SMS šablona kódem z Evolia (TP_E12, EH_UPO1)")
             elif p.is_dir():
                 obsah = [q for q in p.iterdir() if not q.name.startswith(".")]
                 for chybi in sorted(SE_VZOR_POVINNE - {q.name for q in obsah if q.is_file()}):

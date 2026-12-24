@@ -55,7 +55,8 @@ Display / Outfit / JetBrains Mono, béžové pozadí, bez stínů, mobil pod 640
 1. Zjisti z požadavku titul, účastníky a úvodní body. Chybí-li účastníci,
    řádek `.who` vynech.
 2. Zkopíruj `template.html` do projektu, kterého se schůzka týká, typicky
-   `<projekt>/docs/…/meeting-<kdo>/tahak-<tema>.html`. Nahraď `{{TITUL}}`,
+   `<projekt>/docs/tahaky/tahak-<YYYY-MM-DD>-<kdo>.html` (datum schůzky; jedna složka
+   pro všechny taháky projektu, žádné `meeting-<kdo>/`). Nahraď `{{TITUL}}`,
    `{{UCASTNICI}}` a vzorové karty (`{{UVOD}}`, `{{PRUBEZNE}}`, `{{BOD}}`)
    skutečnými body. Body, které uživatel jen vyjmenuje bez sekce, patří do Závěru.
 3. Bod bez podrobností má v nabídce `<p class="empty">Zatím nic.</p>`.

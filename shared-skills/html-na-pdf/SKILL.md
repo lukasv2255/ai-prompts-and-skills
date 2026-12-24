@@ -40,7 +40,7 @@ Jedno místo, kudy vzniká PDF z HTML. Volají ho i jiné skilly (`report-mesicn
    ```bash
    python3 ~/ai-prompts-and-skills/shared-skills/html-na-pdf/do_mobilu.py <výstup.pdf> ["text zprávy"]
    ```
-   Pošle PDF přes iMessage na Lukášův mobil; funguje pak i offline mimo domácí síť.
+   Pošle PDF přes iMessage na Lukášův mobil (jen text, např. odkaz: `do_mobilu.py --text "…"`); funguje pak i offline mimo domácí síť.
    Příjemce je v `IMESSAGE_TO` nebo `~/.config/do-mobilu/prijemce` (mimo git).
    Jen macOS. Posílá se jen na vlastní číslo, nikdy jinému příjemci.
 

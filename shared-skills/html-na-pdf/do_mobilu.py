@@ -2,6 +2,7 @@
 
 Použití:
     python3 do_mobilu.py <soubor> [text zprávy]
+    python3 do_mobilu.py --text "zpráva"      # jen text, např. odkaz na web
 
 Jen macOS (řídí aplikaci Zprávy přes osascript). Příjemce (telefonní číslo nebo
 Apple ID) je v env proměnné IMESSAGE_TO, jinak v ~/.config/do-mobilu/prijemce —
@@ -27,7 +28,7 @@ on run {prijemce, cesta, zprava}
         set ucet to 1st account whose service type = iMessage
         set kdo to participant prijemce of ucet
         if zprava is not "" then send zprava to kdo
-        send ((POSIX file cesta) as alias) to kdo
+        if cesta is not "" then send ((POSIX file cesta) as alias) to kdo
     end tell
 end run
 '''
@@ -45,6 +46,12 @@ def main():
         sys.exit(__doc__)
     if platform.system() != "Darwin":
         sys.exit("iMessage jde jen na Macu.")
+    if sys.argv[1] == "--text":
+        if len(sys.argv) != 3 or not sys.argv[2].strip():
+            sys.exit(__doc__)
+        odesli("", sys.argv[2])
+        print("Odesláno přes iMessage: text")
+        return
     soubor = Path(sys.argv[1]).resolve()
     if not soubor.exists():
         sys.exit(f"Soubor neexistuje: {soubor}")
@@ -52,11 +59,15 @@ def main():
     SCHRANKA.mkdir(parents=True, exist_ok=True)
     kopie = SCHRANKA / soubor.name
     shutil.copy2(soubor, kopie)
-    vysledek = subprocess.run(["osascript", "-e", SKRIPT, prijemce(), str(kopie), zprava],
+    odesli(str(kopie), zprava)
+    print(f"Odesláno přes iMessage: {soubor.name}")
+
+
+def odesli(cesta, zprava):
+    vysledek = subprocess.run(["osascript", "-e", SKRIPT, prijemce(), cesta, zprava],
                               capture_output=True, text=True)
     if vysledek.returncode:
         sys.exit(f"Odeslání selhalo: {vysledek.stderr.strip()}")
-    print(f"Odesláno přes iMessage: {soubor.name}")
 
 
 if __name__ == "__main__":

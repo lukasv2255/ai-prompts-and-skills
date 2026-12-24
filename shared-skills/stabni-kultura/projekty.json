@@ -4,13 +4,15 @@
     "~/springwalk": {
       "agendy": [
         "ulov-domov",
+        "eos",
         "dok-housing",
         "fieldcollect",
         "fincollect",
         "reditas",
         "twisto",
         "inbank",
-        "evolio/fieldcollect/pohledavky"
+        "fieldcollect/pohledavky",
+        "reas"
       ],
       "prvky": [
         "evolio",
@@ -20,7 +22,8 @@
         "evolio/sablony",
         "evolio/pohledavky",
         "evolio/power-reporting",
-        "evolio/pravidla"
+        "evolio/pravidla",
+        "codexis-ai-agent"
       ],
       "vyjimky": [
         "procedury"
