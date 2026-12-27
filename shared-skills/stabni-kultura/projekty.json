@@ -39,13 +39,13 @@
         "finance",
         "hub",
         "web",
-        "second-brain/x-monitor",
-        "second-brain/content-engine",
-        "second-brain/job-monitor",
-        "second-brain/geo",
+        "x-monitor",
+        "content-engine",
+        "job-monitor",
+        "geo",
         "job-rohlik/portal/bot",
         "job-rohlik/vypocty",
-        "second-brain/video-kb",
+        "video-kb",
         "auto"
       ],
       "staticke": [
@@ -53,8 +53,8 @@
         "job-svj",
         "sprava-majetku",
         "docs",
-        "second-brain/docs",
-        "second-brain/styles"
+        "tweets",
+        "styles"
       ],
       "vyjimky_koren": [
         "docker",
