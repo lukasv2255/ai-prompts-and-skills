@@ -39,14 +39,16 @@
         "finance",
         "hub",
         "web",
-        "x-monitor",
-        "content-engine",
-        "job-monitor",
-        "geo",
+        "agenti/x-monitor",
+        "agenti/content-engine-ai",
+        "agenti/job-monitor",
+        "agenti/geo",
         "job-rohlik/portal/bot",
         "job-rohlik/vypocty",
-        "video-kb",
-        "auto"
+        "agenti/video-kb",
+        "agenti/hlidac-ojetin",
+        "agenti/hlidac-cen",
+        "agenti/hlidac-inzeratu"
       ],
       "staticke": [
         "job-rohlik",
